@@ -1,54 +1,43 @@
-# Awlawiya | Ticket Priority Service
+# Awlawiya | Ticket Priority Prediction API
 
-A small production-style model service built during the Awlawiya AI Software Engineering Workshop.
+A FastAPI service that predicts support ticket priority (`normal` or `high`) using ticket information such as hours open, follow-ups, and service interruption status.
 
-## What this service does
+## API Endpoints
 
-A fictional support team needs a consistent priority suggestion for incoming tickets. The service receives a synthetic ticket and returns a suggested priority: `normal` or `high`.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Health check |
+| GET | `/ready` | Model readiness |
+| POST | `/v1/predict` | Predict ticket priority |
 
-- **Inputs:** `hours_open` (0 to 720, can be fractional), `followups` (whole number, 0 to 30), and `service_interrupted` (true or false).
-- **Output:** `priority`, a score between 0 and 1, and the `model_version`.
+Invalid requests return `422`, while unavailable models return `503`.
 
-The score comes from a small logistic model fitted on synthetic data. It is not a calibrated confidence. The service only suggests a priority; it never reads or changes real tickets.
+## Day 1 – Model API
 
-## API contract
+- Developed the FastAPI service and integrated the prediction model.
+- Implemented input validation and API testing.
+- Added an invalid-input test.
 
-| Method and route | Meaning |
-|---|---|
-| GET `/health` | The API process is running. |
-| GET `/ready` | The model is loaded; otherwise returns 503. |
-| POST `/v1/predict` | Validate and score a ticket. Invalid input returns 422. |
+**Results:** 8 tests passed  
+**GitHub Actions:** Successful
 
-The request schema is strict: extra fields are rejected, and types are never converted silently. For example, `"followups": "0"` and `"followups": 0.5` both return 422, because a follow-up is a whole event.
+## Day 2 – Docker Compose
 
-**Example request:**
+- Packaged the API into a Docker image.
+- Configured Docker Compose and model readiness checks.
+- Added a non-root user and OCI image title.
 
-```json
-{
-  "hours_open": 2,
-  "followups": 0,
-  "service_interrupted": false
-}
+**Verification Results:**
+
+```text
+PASS host address=127.0.0.1:8081
+PASS OCI title=Awlawiya Ticket Priority Service
 ```
 
-**Observed result in the Day 1 notebook test run (commit 171fccc):**
+**Results:** 13 tests passed  
+**Docker Compose Acceptance:** Passed  
+**GitHub Actions:** Successful
 
-- 8 passed
-- 200: `{"priority": "normal", "score": 0.004084, "model_version": "synthetic-lr-v1"}`
-- 422: Invalid followups
-- 503: Model unavailable
+[View Day 2 Workflow](https://github.com/reham977/https-github.com-reham977-awlawiya-reham-sdaia/actions/runs/49244634097)
 
-The 422 result verifies invalid follow-up input. The 503 result verifies that the service reports when the model is unavailable.
 
-## Status
-
-- [x] Day 1: Model API with validation and tests
-- [ ] Day 2: Container and Compose verification
-- [ ] Day 3: Pull request review and release
-
-## Architecture and evidence
-
-- Repository: [Your GitHub repository URL]
-- Notebook: `notebooks/Awlawiya.ipynb`
-- Day 1 Actions: [Your successful GitHub Actions URL]
-- Commit: `171fccc`
