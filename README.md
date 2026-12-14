@@ -40,4 +40,11 @@ PASS OCI title=Awlawiya Ticket Priority Service
 
 [View Day 2 Workflow](https://github.com/reham977/https-github.com-reham977-awlawiya-reham-sdaia/actions/runs/49244634097)
 
+## Architecture
 
+The architecture documentation includes:
+- Runtime request flow between the client, API, and model.
+- Docker Compose services and port mapping.
+- Build and verification flow through GitHub Actions.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for details.
