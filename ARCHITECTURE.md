@@ -11,6 +11,8 @@ The client sends a prediction request to the FastAPI service.
 5. `model_adapter.py` generates the model score.
 6. The API returns the priority, score, and model version with HTTP `200`.
 
+![Runtime Request Flow](notebooks/runtime-flow.png)
+
 ## 2. Docker Compose Architecture
 
 The application runs through two Compose services:
