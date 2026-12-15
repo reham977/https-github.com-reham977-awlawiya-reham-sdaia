@@ -26,12 +26,15 @@ jobs:
           python-version: '3.12'
       - name: Materialize project
         id: source
-        run: |
+        run:
           stage=$(python tools/materialize.py notebooks/Awlawiya.ipynb build)
           echo "stage=$stage" >> "$GITHUB_OUTPUT"
+      - name: Compile Python source
+        working-directory: build
+        run: python -m compileall -q app   
       - name: Install and test
         working-directory: build
-        run: |
+        run:
           python -m pip install -r requirements-dev.txt
           python -m pytest -q
       - name: Review quality gates
